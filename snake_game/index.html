@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#171c18">
+  <title>Snake</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Arcade 01</p>
+        <h1>Snake</h1>
+      </div>
+      <div class="scores" aria-label="Game scores">
+        <div><span>Score</span><strong id="score">000</strong></div>
+        <div><span>Best</span><strong id="best">000</strong></div>
+      </div>
+    </header>
+
+    <section class="game-stage">
+      <canvas id="game" width="720" height="720" aria-label="Snake game board"></canvas>
+      <div id="overlay" class="overlay">
+        <p id="overlayEyebrow" class="eyebrow">Ready</p>
+        <h2 id="overlayTitle">Snake</h2>
+        <p id="overlayText">Use arrow keys or WASD. Eat the fruit and avoid the walls.</p>
+        <button id="startButton" type="button">Start game</button>
+      </div>
+    </section>
+
+    <nav class="controls" aria-label="Game controls">
+      <button id="pauseButton" type="button" aria-label="Pause game">
+        <span id="pauseIcon">II</span>
+        <span id="pauseLabel">Pause</span>
+      </button>
+      <div class="dpad" aria-label="Touch direction controls">
+        <button class="up" type="button" data-direction="up" aria-label="Move up">&#9650;</button>
+        <button class="left" type="button" data-direction="left" aria-label="Move left">&#9664;</button>
+        <button class="down" type="button" data-direction="down" aria-label="Move down">&#9660;</button>
+        <button class="right" type="button" data-direction="right" aria-label="Move right">&#9654;</button>
+      </div>
+      <button id="restartButton" type="button" aria-label="Restart game">
+        <span>&#8635;</span>
+        <span>Restart</span>
+      </button>
+    </nav>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,176 @@
+:root {
+  --ink: #171c18;
+  --paper: #f3f0e6;
+  --snake: #b9df56;
+  --snake-dark: #5d7e32;
+  --fruit: #ff6b45;
+  --line: #d4d0c2;
+}
+
+* { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  min-width: 320px;
+  color: var(--ink);
+  background:
+    linear-gradient(rgba(23, 28, 24, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(23, 28, 24, 0.055) 1px, transparent 1px),
+    var(--paper);
+  background-size: 28px 28px;
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+}
+
+button { font: inherit; }
+
+.game-shell {
+  width: min(720px, calc(100vw - 28px));
+  min-height: 100vh;
+  margin: 0 auto;
+  display: grid;
+  grid-template-rows: auto minmax(300px, 1fr) auto;
+  gap: 14px;
+  padding: 18px 0;
+}
+
+.topbar {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  min-height: 72px;
+}
+
+.eyebrow {
+  margin: 0 0 3px;
+  color: #74786f;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0;
+}
+
+h1 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(38px, 8vw, 62px);
+  line-height: 0.85;
+  letter-spacing: 0;
+}
+
+.scores { display: flex; gap: 24px; text-align: right; }
+.scores div { display: grid; gap: 2px; }
+.scores span { color: #74786f; font-size: 11px; font-weight: 800; text-transform: uppercase; }
+.scores strong { font-family: Georgia, "Times New Roman", serif; font-size: 26px; }
+
+.game-stage {
+  position: relative;
+  width: 100%;
+  min-height: 0;
+  aspect-ratio: 1;
+  max-height: calc(100vh - 205px);
+  justify-self: center;
+  border: 2px solid var(--ink);
+  background: #ebe8dc;
+  overflow: hidden;
+}
+
+canvas { display: block; width: 100%; height: 100%; }
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  text-align: center;
+  padding: 32px;
+  background: rgba(243, 240, 230, 0.91);
+  backdrop-filter: blur(3px);
+  transition: opacity 160ms ease;
+}
+
+.overlay.hidden { opacity: 0; pointer-events: none; }
+.overlay h2 { margin: 4px 0 10px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(42px, 10vw, 76px); }
+.overlay p:not(.eyebrow) { max-width: 420px; margin: 0 0 22px; line-height: 1.5; }
+
+.overlay button,
+.controls button {
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.overlay button {
+  min-height: 46px;
+  padding: 0 20px;
+  background: var(--ink);
+  color: white;
+  font-weight: 800;
+}
+
+.overlay button:active,
+.controls button:active { transform: translateY(1px); }
+
+.controls {
+  display: grid;
+  grid-template-columns: 110px 1fr 110px;
+  align-items: center;
+  min-height: 68px;
+}
+
+.controls > button {
+  height: 48px;
+  display: grid;
+  grid-auto-flow: column;
+  place-content: center;
+  gap: 8px;
+  font-weight: 800;
+}
+
+.dpad {
+  width: 132px;
+  height: 68px;
+  justify-self: center;
+  display: grid;
+  grid-template: repeat(2, 32px) / repeat(3, 32px);
+  gap: 2px;
+}
+
+.dpad button {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  font-size: 12px;
+}
+
+.dpad .up { grid-column: 2; grid-row: 1; }
+.dpad .left { grid-column: 1; grid-row: 2; }
+.dpad .down { grid-column: 2; grid-row: 2; }
+.dpad .right { grid-column: 3; grid-row: 2; }
+
+button:focus-visible { outline: 3px solid #4d83cb; outline-offset: 2px; }
+
+@media (max-width: 520px) {
+  .game-shell { width: min(100vw - 20px, 720px); gap: 8px; padding: 10px 0; }
+  .topbar { min-height: 58px; }
+  .scores { gap: 12px; }
+  .scores strong { font-size: 21px; }
+  .game-stage { max-height: calc(100vh - 168px); }
+  .controls { grid-template-columns: 78px 1fr 78px; }
+  .controls > button { height: 44px; font-size: 13px; }
+}
+
+@media (max-height: 700px) and (orientation: landscape) {
+  .game-shell { width: calc(100vw - 20px); grid-template-columns: 1fr 132px; grid-template-rows: auto 1fr; }
+  .topbar { grid-column: 1 / -1; }
+  .game-stage { height: calc(100vh - 104px); width: auto; max-height: none; }
+  .controls { grid-template-columns: 1fr; grid-template-rows: 48px 68px 48px; gap: 6px; }
+}
